@@ -57,6 +57,10 @@ class License(Enum):
         Creative Commons Zero v1.0 Universal, a public domain dedication.
     CC_BY_4_0
         Creative Commons Attribution 4.0 International.
+    CC_BY_SA_3_0
+        Creative Commons Attribution-ShareAlike 3.0 Unported, used by map tiles rendered from OpenStreetMap such as
+        OpenTopoMap. An adaptation must identify its use of the work and be released under this license or a later
+        version with the same elements, such as CC BY-SA 4.0.
     CC_BY_SA_4_0
         Creative Commons Attribution-ShareAlike 4.0 International.
     CC_BY_ND_4_0
@@ -102,6 +106,7 @@ class License(Enum):
     AGPL_3_0_OR_LATER = "AGPL-3.0-or-later"
     CC0_1_0 = "CC0-1.0"
     CC_BY_4_0 = "CC-BY-4.0"
+    CC_BY_SA_3_0 = "CC-BY-SA-3.0"
     CC_BY_SA_4_0 = "CC-BY-SA-4.0"
     CC_BY_ND_4_0 = "CC-BY-ND-4.0"
     CC_BY_NC_4_0 = "CC-BY-NC-4.0"
@@ -423,6 +428,14 @@ def _definition(member: License) -> LicenseDefinition:
                 "Creative Commons Attribution 4.0 International",
                 "https://creativecommons.org/licenses/by/4.0/legalcode",
                 _NOTICE_AND_CHANGES,
+            )
+        case License.CC_BY_SA_3_0:
+            return _define(
+                member,
+                "CC BY-SA 3.0",
+                "Creative Commons Attribution Share Alike 3.0 Unported",
+                "https://creativecommons.org/licenses/by-sa/3.0/legalcode",
+                _SHARE_ALIKE,
             )
         case License.CC_BY_SA_4_0:
             return _define(

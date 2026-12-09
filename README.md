@@ -10,7 +10,7 @@ Well-known licenses, by SPDX identifier, grouped by how far their copyleft reach
 | --- | --- | --- |
 | None | `MIT`, `BSD-2-Clause`, `BSD-3-Clause`, `Apache-2.0`, `CC0-1.0`, `CC-BY-4.0`, `CC-BY-ND-4.0`, `LicenseRef-PDL-1.0` | `CC-BY-NC-4.0`, `CC-BY-NC-ND-4.0`, `LicenseRef-Apple-AMLR` |
 | Modified files | `MPL-2.0` | |
-| Modified work | `LGPL-2.1-only`, `LGPL-2.1-or-later`, `LGPL-3.0-only`, `LGPL-3.0-or-later`, `CC-BY-SA-4.0` | `CC-BY-NC-SA-4.0` |
+| Modified work | `LGPL-2.1-only`, `LGPL-2.1-or-later`, `LGPL-3.0-only`, `LGPL-3.0-or-later`, `CC-BY-SA-3.0`, `CC-BY-SA-4.0` | `CC-BY-NC-SA-4.0` |
 | Combined work | `GPL-2.0-only`, `GPL-2.0-or-later`, `GPL-3.0-only`, `GPL-3.0-or-later`, `AGPL-3.0-only`, `AGPL-3.0-or-later`, `ODbL-1.0` | |
 
 Works under several licenses are described with `LicenseChoice` (SPDX `OR`) and `LicenseCombination` (SPDX `AND`), which nest. Terms that treat part of a kind of use differently, such as data whose terms forbid commercial use except work commissioned by a public body, are described by subclassing `IntendedUse` and `LicenseTerms` with a `NarrowerUseKind` of your own.

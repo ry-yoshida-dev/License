@@ -29,9 +29,9 @@ class UseAssessment:
         Licenses whose terms may not be met together, or an empty set when they can: several licenses that each
         require the work to be released under them, or a copyleft over a work that takes in the other material, such
         as a GPL program or an adaptation under CC BY-SA mixed with other material, together with a license that adds
-        restrictions. Whether they are compatible after all, as the LGPL is with the GPL or the GPL-3.0 with the
-        AGPL-3.0, must be confirmed against their texts; incompatibilities between a copyleft and a permissive
-        license, such as GPL-2.0 with Apache-2.0, are not detected.
+        restrictions. Whether they are compatible after all, as the LGPL is with the GPL, the GPL-3.0 with the
+        AGPL-3.0 or CC BY-SA 3.0 with 4.0, must be confirmed against their texts; incompatibilities between a copyleft
+        and a permissive license, such as GPL-2.0 with Apache-2.0, are not detected.
     """
 
     licenses: frozenset[LicenseDefinition]
