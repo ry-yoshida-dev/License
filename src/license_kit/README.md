@@ -8,11 +8,13 @@ Licenses that code, model weights, and datasets are distributed under, each defi
 
 | Component | Description |
 | --- | --- |
-| [license.py](./license.py) | `License` enumerates well-known licenses by SPDX identifier and gives the definition of each. |
+| [license.py](./license.py) | `License` enumerates well-known licenses by SPDX identifier and gives the definition of each; each member is a licensing itself. |
 | [expression.py](./expression.py) | `LicenseExpression` is the protocol of any licensing, a license, a choice, or a combination, expanded into the alternative sets of licenses that comply with it. |
 | [dataset_terms.py](./dataset_terms.py) | `DatasetTerms` enumerates the terms of well-known training datasets, such as COCO, MPII Human Pose and AMASS, as they bear on weights trained on them. |
 | [work_origin.py](./work_origin.py) | `WorkOrigin` names who made a work and where it is published, for attribution. |
 | [definition.py](./definition.py) | `LicenseDefinition` names a license, links its text, and holds its terms. |
+| [undeclared_license.py](./undeclared_license.py) | `UNDECLARED_LICENSE` is the licensing of a work nobody declared, every use unspecified. |
+| [http_url.py](./http_url.py) | `HttpUrl` validates the HTTP(S) URLs of licenses and work origins. |
 | [choice.py](./choice.py) | `LicenseChoice` offers licensings to choose from (SPDX `OR`). |
 | [combination.py](./combination.py) | `LicenseCombination` applies licensings together (SPDX `AND`). |
 | [terms.py](./terms.py) | `LicenseTerms` lists the permission for each kind of use and the condition of each obligation. |
@@ -25,8 +27,7 @@ Licenses that code, model weights, and datasets are distributed under, each defi
 | [obligation_trigger.py](./obligation_trigger.py) | `ObligationTrigger` states which kind of use brings an obligation into effect. |
 | [work_scope.py](./work_scope.py) | `WorkScope` states which forms of the work an obligation concerns: any form, modified files, the modified work, or any combined work. |
 | [use_assessment.py](./use_assessment.py) | `UseAssessment` assesses a use against a licensing: the licenses applied, restrictions, requirements, conflicting licenses, and the resulting permission. |
-| [use_policy.py](./use_policy.py) | `UsePolicy` states an intended use once and refuses works whose licensing does not permit it with an accepted permission. |
-| [use_policy_config.py](./use_policy_config.py) | `UsePolicyConfig` is a `UsePolicy` in the shape of a configuration file section, accepting conditional or unspecified uses by one boolean each. |
+| [use_policy.py](./use_policy.py) | `UsePolicy` states an intended use once, accepting conditional or unspecified uses by one boolean each, and refuses works whose licensing does not permit it with an accepted permission; it is a configuration file section as it is. |
 | [use_restriction.py](./use_restriction.py) | `UseRestrictionError` reports a work refused by a `UsePolicy`, with its assessment. |
 | [restriction.py](./restriction.py) | `Restriction` records a kind of use that a license does not plainly allow. |
 | [requirement.py](./requirement.py) | `Requirement` records an obligation that a use brings into effect under a license. |

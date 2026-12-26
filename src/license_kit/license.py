@@ -128,6 +128,18 @@ class License(Enum):
         """
         return _definition(self)
 
+    @property
+    def alternatives(self) -> tuple[frozenset[LicenseDefinition], ...]:
+        """
+        Every way the licensing can be complied with, so that a member is a `LicenseExpression` itself.
+
+        Returns
+        -------
+        tuple[frozenset[LicenseDefinition], ...]
+            The definition of this member alone.
+        """
+        return self.definition.alternatives
+
 
 _LGPL_2_1_URL: str = "https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html"
 _LGPL_3_0_URL: str = "https://www.gnu.org/licenses/lgpl-3.0.html"

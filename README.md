@@ -13,7 +13,7 @@ Well-known licenses, by SPDX identifier, grouped by how far their copyleft reach
 | Modified work | `LGPL-2.1-only`, `LGPL-2.1-or-later`, `LGPL-3.0-only`, `LGPL-3.0-or-later`, `CC-BY-SA-3.0`, `CC-BY-SA-4.0` | `CC-BY-NC-SA-4.0` |
 | Combined work | `GPL-2.0-only`, `GPL-2.0-or-later`, `GPL-3.0-only`, `GPL-3.0-or-later`, `AGPL-3.0-only`, `AGPL-3.0-or-later`, `ODbL-1.0` | |
 
-Terms of well-known training datasets, such as COCO, MPII Human Pose, ImageNet-1K and AMASS, are `DatasetTerms` members, modelled as they bear on model weights trained on them.
+Terms of well-known training datasets, such as COCO, MPII Human Pose, ImageNet and AMASS, are `DatasetTerms` members, modelled as they bear on model weights trained on them. `License` and `DatasetTerms` members are licensings themselves, so they combine and nest without their definitions, and `UNDECLARED_LICENSE` stands for a work whose licensing nobody declared, every use unspecified.
 
 Works under several licenses are described with `LicenseChoice` (SPDX `OR`) and `LicenseCombination` (SPDX `AND`), which nest. Terms that treat part of a kind of use differently, such as data whose terms forbid commercial use except work commissioned by a public body, are described by subclassing `IntendedUse` and `LicenseTerms` with a `NarrowerUseKind` of your own.
 
@@ -52,7 +52,7 @@ use = IntendedUse(
     is_redistributed=False,
     is_offered_over_network=True,
 )
-assessment = UseAssessment.of(License.AGPL_3_0_ONLY.definition, use)
+assessment = UseAssessment.of(License.AGPL_3_0_ONLY, use)
 print(assessment.permission)  # Permission.ALLOWED
 obligations = {requirement.obligation for requirement in assessment.requirements}
 print(sorted(obligation.value for obligation in obligations))  # ['share_alike', 'source_disclosure']
@@ -80,26 +80,26 @@ dataset_license = LicenseDefinition(
 )
 
 # A package bundling MIT code with the dataset must comply with both.
-package = LicenseCombination(parts=(License.MIT.definition, dataset_license))
+package = LicenseCombination(parts=(License.MIT, dataset_license))
 (restriction,) = UseAssessment.of(package, use).restrictions
 print(restriction.license.title)  # Terms of a municipal dataset
 print(restriction.kind, restriction.permission)  # UseKind.COMMERCIAL_USE Permission.PROHIBITED
 
 # A dual-licensed work is assessed under the option that constrains the use least.
-choice = LicenseChoice(options=(License.CC_BY_NC_4_0.definition, License.MIT.definition))
+choice = LicenseChoice(options=(License.CC_BY_NC_4_0, License.MIT))
 print([license.title for license in UseAssessment.of(choice, use).licenses])  # ['MIT License']
 
 # A policy states the use once and refuses every work whose licensing does not plainly permit it.
 policy = UsePolicy(intended_use=use)
 refused: list[str] = []
 try:
-    policy.check(License.CC_BY_NC_4_0.definition, "some-model")
+    policy.check(License.CC_BY_NC_4_0, "some-model")
 except UseRestrictionError as error:
     refused.append(error.work_name)
 print(refused)  # ['some-model']
 ```
 
-A policy read from a configuration file, such as a Hydra config built with [DictConfigHandler](https://github.com/ry-yoshida-dev/DictConfigHandler), is a `UsePolicyConfig` section: the seven items of the use, and one boolean per permission accepted beyond `allowed`.
+A policy read from a configuration file, such as a Hydra config built with [DictConfigHandler](https://github.com/ry-yoshida-dev/DictConfigHandler), is a `UsePolicy` section: the seven items of the use, and one boolean per permission accepted beyond `allowed`.
 
 ```yaml
 use_policy:
@@ -116,5 +116,5 @@ use_policy:
 ```
 
 ```python
-policy = DictConfigHandler(cfg=cfg).build_dataclass(UsePolicyConfig, key="use_policy").to_policy()
+policy = DictConfigHandler(cfg=cfg).build_dataclass(UsePolicy, key="use_policy")
 ```

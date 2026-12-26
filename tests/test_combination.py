@@ -25,7 +25,7 @@ class TestLicenseCombination:
         assert combination.alternatives == (frozenset({MIT, GPL}), frozenset({APACHE, GPL}))
 
     def test_every_part_brings_its_requirements(self, private_use: IntendedUse) -> None:
-        combination: LicenseCombination = LicenseCombination(parts=(MIT, License.CC_BY_4_0.definition))
+        combination: LicenseCombination = LicenseCombination(parts=(MIT, License.CC_BY_4_0))
         assessment: UseAssessment = UseAssessment.of(combination, replace(private_use, is_redistributed=True))
         assert {(requirement.license, requirement.obligation) for requirement in assessment.requirements} == {
             (MIT, Obligation.ATTRIBUTION),
@@ -33,7 +33,7 @@ class TestLicenseCombination:
         }
 
     def test_restriction_of_one_part_restricts_the_whole(self, private_use: IntendedUse) -> None:
-        combination: LicenseCombination = LicenseCombination(parts=(MIT, License.CC_BY_NC_4_0.definition))
+        combination: LicenseCombination = LicenseCombination(parts=(MIT, License.CC_BY_NC_4_0))
         assert UseAssessment.of(combination, replace(private_use, is_commercial=True)).permission is (
             Permission.PROHIBITED
         )

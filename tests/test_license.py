@@ -174,6 +174,11 @@ class TestLicense:
     def test_definition_carries_the_identifier(self, member: License) -> None:
         assert member.definition.identifier == member.value
 
+    @pytest.mark.parametrize("member", list(License))
+    def test_member_is_a_licensing_itself(self, member: License, private_use: IntendedUse) -> None:
+        assert member.alternatives == (frozenset({member.definition}),)
+        assert UseAssessment.of(member, private_use) == UseAssessment.of(member.definition, private_use)
+
     def test_titles_are_unique(self) -> None:
         assert len({member.definition.title for member in License}) == len(License)
 

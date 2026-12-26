@@ -13,15 +13,16 @@ from .permission import Permission
 from .requirement import Requirement
 from .restriction import Restriction
 from .terms import LicenseTerms
+from .undeclared_license import UNDECLARED_LICENSE
 from .use_assessment import UseAssessment
 from .use_kind import UseKind
 from .use_policy import UsePolicy
-from .use_policy_config import UsePolicyConfig
 from .use_restriction import UseRestrictionError
 from .work_origin import WorkOrigin
 from .work_scope import WorkScope
 
 __all__: list[str] = [
+    "UNDECLARED_LICENSE",
     "DatasetTerms",
     "IntendedUse",
     "License",
@@ -40,7 +41,6 @@ __all__: list[str] = [
     "UseAssessment",
     "UseKind",
     "UsePolicy",
-    "UsePolicyConfig",
     "UseRestrictionError",
     "WorkOrigin",
     "WorkScope",
