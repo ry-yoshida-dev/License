@@ -7,7 +7,7 @@ resolution-markers = [
 ]
 
 [options]
-exclude-newer = "2026-12-19T09:50:37.784348Z"
+exclude-newer = "0001-01-01T00:00:00Z" # This has no effect and is included for backwards compatibility when using relative exclude-newer values.
 exclude-newer-span = "P7D"
 
 [[package]]
@@ -98,7 +98,7 @@ wheels = [
 [[package]]
 name = "dataclass-initializer"
 version = "0.1.0"
-source = { git = "https://github.com/ry-yoshida-dev/DataclassInitializer.git#098d2020553ee63033df2eb523317ad6cd03c73c" }
+source = { git = "https://github.com/ry-yoshida-dev/DataclassInitializer.git?rev=main#098d2020553ee63033df2eb523317ad6cd03c73c" }
 dependencies = [
     { name = "omegaconf" },
 ]
@@ -248,7 +248,7 @@ dev = [
 [package.metadata.requires-dev]
 dev = [
     { name = "basedpyright", specifier = ">=1.40.2" },
-    { name = "dataclass-initializer", git = "https://github.com/ry-yoshida-dev/DataclassInitializer.git" },
+    { name = "dataclass-initializer", git = "https://github.com/ry-yoshida-dev/DataclassInitializer.git?rev=main" },
     { name = "mypy", specifier = ">=2.4.1" },
     { name = "pytest", specifier = ">=9.2.0" },
     { name = "ruff", specifier = ">=0.17.3" },
