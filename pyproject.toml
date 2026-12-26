@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "license-kit"
-version = "0.1.0"
+version = "0.2.0"
 authors = [
     { name = "Ryuto Yoshida" },
 ]
@@ -41,6 +41,12 @@ strict = true
 
 [tool.uv]
 exclude-newer = "7 days"
+exclude-newer-package = {dataclass-initializer = false}
+
+[[tool.uv.index]]
+name = "ry-yoshida-dev"
+url = "https://ry-yoshida-dev.github.io/python-index/simple/"
+explicit = true
 
 [dependency-groups]
 dev = [
