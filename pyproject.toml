@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "license-kit"
-version = "0.1.0"
+version = "0.2.0"
 authors = [
     { name = "Ryuto Yoshida" },
 ]
@@ -41,11 +41,20 @@ strict = true
 
 [tool.uv]
 exclude-newer = "7 days"
+exclude-newer-package = {dataclass-initializer = false}
+
+[[tool.uv.index]]
+name = "ry-yoshida-dev"
+url = "https://ry-yoshida-dev.github.io/python-index/simple/"
+explicit = true
+
+[tool.uv.sources]
+dataclass-initializer = {index = "ry-yoshida-dev"}
 
 [dependency-groups]
 dev = [
     "basedpyright>=1.40.2",
-    "dataclass-initializer @ git+https://github.com/ry-yoshida-dev/DataclassInitializer.git@main",
+    "dataclass-initializer>=0.2.0",
     "mypy>=2.4.1",
     "pytest>=9.2.0",
     "ruff>=0.17.3",

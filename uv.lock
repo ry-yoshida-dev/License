@@ -7,8 +7,11 @@ resolution-markers = [
 ]
 
 [options]
-exclude-newer = "0001-01-01T00:00:00Z" # This has no effect and is included for backwards compatibility when using relative exclude-newer values.
+exclude-newer = "2026-12-19T12:11:51.916325Z"
 exclude-newer-span = "P7D"
+
+[options.exclude-newer-package]
+dataclass-initializer = false
 
 [[package]]
 name = "ast-serialize"
@@ -97,10 +100,14 @@ wheels = [
 
 [[package]]
 name = "dataclass-initializer"
-version = "0.1.0"
-source = { git = "https://github.com/ry-yoshida-dev/DataclassInitializer.git?rev=main#2d80f056935ae545f61230bdefd7dbf47382bf65" }
+version = "0.2.0"
+source = { registry = "https://ry-yoshida-dev.github.io/python-index/simple/" }
 dependencies = [
     { name = "omegaconf" },
+]
+sdist = { url = "https://github.com/ry-yoshida-dev/DataclassInitializer/releases/download/v0.2.0/dataclass_initializer-0.2.0.tar.gz", hash = "sha256:e471548483a072163c7c70720b8d772d0e9f2d0b645a64b6333183fc1ac8ccb8" }
+wheels = [
+    { url = "https://github.com/ry-yoshida-dev/DataclassInitializer/releases/download/v0.2.0/dataclass_initializer-0.2.0-py3-none-any.whl", hash = "sha256:d241c87261b79e8d8381783d80c3af28aee506b7b3444673f8908ec7ce5fa90e" },
 ]
 
 [[package]]
@@ -230,7 +237,7 @@ wheels = [
 
 [[package]]
 name = "license-kit"
-version = "0.1.0"
+version = "0.2.0"
 source = { editable = "." }
 
 [package.dev-dependencies]
@@ -248,7 +255,7 @@ dev = [
 [package.metadata.requires-dev]
 dev = [
     { name = "basedpyright", specifier = ">=1.40.2" },
-    { name = "dataclass-initializer", git = "https://github.com/ry-yoshida-dev/DataclassInitializer.git?rev=main" },
+    { name = "dataclass-initializer", specifier = ">=0.2.0", index = "https://ry-yoshida-dev.github.io/python-index/simple/" },
     { name = "mypy", specifier = ">=2.4.1" },
     { name = "pytest", specifier = ">=9.2.0" },
     { name = "ruff", specifier = ">=0.17.3" },
