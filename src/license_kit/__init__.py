@@ -14,6 +14,8 @@ from .restriction import Restriction
 from .terms import LicenseTerms
 from .use_assessment import UseAssessment
 from .use_kind import UseKind
+from .use_policy import UsePolicy
+from .use_restriction import UseRestrictionError
 from .work_scope import WorkScope
 
 __all__: list[str] = [
@@ -33,6 +35,8 @@ __all__: list[str] = [
     "Restriction",
     "UseAssessment",
     "UseKind",
+    "UsePolicy",
+    "UseRestrictionError",
     "WorkScope",
     "find_broader_kinds",
 ]

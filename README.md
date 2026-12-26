@@ -35,6 +35,8 @@ from license_kit import (
     ObligationTrigger,
     Permission,
     UseAssessment,
+    UsePolicy,
+    UseRestrictionError,
     WorkScope,
 )
 
@@ -84,4 +86,13 @@ print(restriction.kind, restriction.permission)  # UseKind.COMMERCIAL_USE Permis
 # A dual-licensed work is assessed under the option that constrains the use least.
 choice = LicenseChoice(options=(License.CC_BY_NC_4_0.definition, License.MIT.definition))
 print([license.title for license in UseAssessment.of(choice, use).licenses])  # ['MIT License']
+
+# A policy states the use once and refuses every work whose licensing does not plainly permit it.
+policy = UsePolicy(intended_use=use)
+refused: list[str] = []
+try:
+    policy.check(License.CC_BY_NC_4_0.definition, "some-model")
+except UseRestrictionError as error:
+    refused.append(error.work_name)
+print(refused)  # ['some-model']
 ```
