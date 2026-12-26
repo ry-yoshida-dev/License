@@ -21,7 +21,7 @@ class TestUsePolicy:
     def test_restricted_use_is_refused_with_its_reasons(self, private_use: IntendedUse) -> None:
         commercial: IntendedUse = replace(private_use, is_commercial=True)
         with pytest.raises(UseRestrictionError, match=r"tiny-model.*CC BY-NC 4\.0") as raised:
-            UsePolicy(intended_use=commercial).check(License.CC_BY_NC_4_0.definition, "tiny-model")
+            _ = UsePolicy(intended_use=commercial).check(License.CC_BY_NC_4_0.definition, "tiny-model")
         assert raised.value.work_name == "tiny-model"
         assert {restriction.kind for restriction in raised.value.assessment.restrictions} == {UseKind.COMMERCIAL_USE}
 
@@ -29,7 +29,7 @@ class TestUsePolicy:
         combined: IntendedUse = replace(private_use, is_combined=True, is_redistributed=True)
         licensing = LicenseCombination(parts=(License.GPL_3_0_ONLY.definition, License.CC_BY_NC_4_0.definition))
         with pytest.raises(UseRestrictionError, match="may conflict"):
-            UsePolicy(intended_use=combined).check(licensing, "bundle")
+            _ = UsePolicy(intended_use=combined).check(licensing, "bundle")
         accepted = frozenset({Permission.ALLOWED, Permission.UNSPECIFIED})
         assessment = UsePolicy(intended_use=combined, accepted_permissions=accepted).check(licensing, "bundle")
         assert assessment.conflicts
@@ -42,4 +42,4 @@ class TestUsePolicy:
         self, private_use: IntendedUse, permissions: frozenset[Permission]
     ) -> None:
         with pytest.raises(ValueError, match="accepted_permissions"):
-            UsePolicy(intended_use=private_use, accepted_permissions=permissions)
+            _ = UsePolicy(intended_use=private_use, accepted_permissions=permissions)
