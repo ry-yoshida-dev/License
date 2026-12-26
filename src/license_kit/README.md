@@ -26,6 +26,7 @@ Licenses that code, model weights, and datasets are distributed under, each defi
 | [work_scope.py](./work_scope.py) | `WorkScope` states which forms of the work an obligation concerns: any form, modified files, the modified work, or any combined work. |
 | [use_assessment.py](./use_assessment.py) | `UseAssessment` assesses a use against a licensing: the licenses applied, restrictions, requirements, conflicting licenses, and the resulting permission. |
 | [use_policy.py](./use_policy.py) | `UsePolicy` states an intended use once and refuses works whose licensing does not permit it with an accepted permission. |
+| [use_policy_config.py](./use_policy_config.py) | `UsePolicyConfig` is a `UsePolicy` in the shape of a configuration file section, accepting conditional or unspecified uses by one boolean each. |
 | [use_restriction.py](./use_restriction.py) | `UseRestrictionError` reports a work refused by a `UsePolicy`, with its assessment. |
 | [restriction.py](./restriction.py) | `Restriction` records a kind of use that a license does not plainly allow. |
 | [requirement.py](./requirement.py) | `Requirement` records an obligation that a use brings into effect under a license. |

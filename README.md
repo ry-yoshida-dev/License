@@ -96,3 +96,23 @@ except UseRestrictionError as error:
     refused.append(error.work_name)
 print(refused)  # ['some-model']
 ```
+
+A policy read from a configuration file, such as a Hydra config built with [DictConfigHandler](https://github.com/ry-yoshida-dev/DictConfigHandler), is a `UsePolicyConfig` section: the seven items of the use, and one boolean per permission accepted beyond `allowed`.
+
+```yaml
+use_policy:
+  intended_use:
+    is_commercial: true
+    is_research_only: false
+    is_used_for_ai_training: false
+    is_modified: false
+    is_combined: true
+    is_redistributed: true
+    is_offered_over_network: false
+  is_conditional_accepted: false
+  is_unspecified_accepted: true
+```
+
+```python
+policy = DictConfigHandler(cfg=cfg).build_dataclass(UsePolicyConfig, key="use_policy").to_policy()
+```
