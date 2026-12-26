@@ -18,16 +18,14 @@ from license_kit import (
 
 class TestLicenseChoice:
     def test_alternatives_are_those_of_every_option_in_order(self) -> None:
-        choice: LicenseChoice = LicenseChoice(options=(License.MIT.definition, License.APACHE_2_0.definition))
+        choice: LicenseChoice = LicenseChoice(options=(License.MIT, License.APACHE_2_0))
         assert choice.alternatives == (
             frozenset({License.MIT.definition}),
             frozenset({License.APACHE_2_0.definition}),
         )
 
     def test_the_least_restrictive_permission_is_chosen(self, private_use: IntendedUse) -> None:
-        choice: LicenseChoice = LicenseChoice(
-            options=(License.CC_BY_NC_4_0.definition, License.GPL_3_0_ONLY.definition)
-        )
+        choice: LicenseChoice = LicenseChoice(options=(License.CC_BY_NC_4_0, License.GPL_3_0_ONLY))
         use: IntendedUse = replace(private_use, is_commercial=True)
         assert UseAssessment.of(choice, use).licenses == {License.GPL_3_0_ONLY.definition}
 
@@ -42,24 +40,22 @@ class TestLicenseChoice:
                 ),
             ),
         )
-        choice: LicenseChoice = LicenseChoice(options=(copyleft_only, License.APACHE_2_0.definition))
+        choice: LicenseChoice = LicenseChoice(options=(copyleft_only, License.APACHE_2_0))
         use: IntendedUse = replace(private_use, is_modified=True, is_redistributed=True)
         assert UseAssessment.of(choice, use).licenses == {License.APACHE_2_0.definition}
 
     def test_narrower_copyleft_is_chosen(self, private_use: IntendedUse) -> None:
-        choice: LicenseChoice = LicenseChoice(
-            options=(License.GPL_3_0_ONLY.definition, License.LGPL_3_0_ONLY.definition)
-        )
+        choice: LicenseChoice = LicenseChoice(options=(License.GPL_3_0_ONLY, License.LGPL_3_0_ONLY))
         use: IntendedUse = replace(private_use, is_modified=True, is_combined=True, is_redistributed=True)
         assert UseAssessment.of(choice, use).licenses == {License.LGPL_3_0_ONLY.definition}
 
     def test_a_subset_of_obligations_is_chosen(self, private_use: IntendedUse) -> None:
-        choice: LicenseChoice = LicenseChoice(options=(License.APACHE_2_0.definition, License.MIT.definition))
+        choice: LicenseChoice = LicenseChoice(options=(License.APACHE_2_0, License.MIT))
         use: IntendedUse = replace(private_use, is_modified=True, is_redistributed=True)
         assert UseAssessment.of(choice, use).licenses == {License.MIT.definition}
 
     def test_the_listed_order_wins_a_tie(self, private_use: IntendedUse) -> None:
-        choice: LicenseChoice = LicenseChoice(options=(License.APACHE_2_0.definition, License.MIT.definition))
+        choice: LicenseChoice = LicenseChoice(options=(License.APACHE_2_0, License.MIT))
         assert UseAssessment.of(choice, private_use).licenses == {License.APACHE_2_0.definition}
 
     def test_conditional_is_chosen_over_unspecified(self, private_use: IntendedUse) -> None:
@@ -77,24 +73,20 @@ class TestLicenseChoice:
         assert UseAssessment.of(choice, private_use).permission is Permission.CONDITIONAL
 
     def test_prohibition_is_reported_when_no_option_permits(self, private_use: IntendedUse) -> None:
-        choice: LicenseChoice = LicenseChoice(
-            options=(License.CC_BY_NC_4_0.definition, License.CC_BY_NC_ND_4_0.definition)
-        )
+        choice: LicenseChoice = LicenseChoice(options=(License.CC_BY_NC_4_0, License.CC_BY_NC_ND_4_0))
         use: IntendedUse = replace(private_use, is_commercial=True)
         assert UseAssessment.of(choice, use).permission is Permission.PROHIBITED
 
     def test_options_may_be_combinations(self, private_use: IntendedUse) -> None:
-        combination: LicenseCombination = LicenseCombination(
-            parts=(License.MIT.definition, License.CC_BY_NC_4_0.definition)
-        )
-        choice: LicenseChoice = LicenseChoice(options=(combination, License.APACHE_2_0.definition))
+        combination: LicenseCombination = LicenseCombination(parts=(License.MIT, License.CC_BY_NC_4_0))
+        choice: LicenseChoice = LicenseChoice(options=(combination, License.APACHE_2_0))
         use: IntendedUse = replace(private_use, is_commercial=True)
         assert UseAssessment.of(choice, use).licenses == {License.APACHE_2_0.definition}
 
     def test_single_option_is_refused(self) -> None:
         with pytest.raises(ValueError, match="at least two"):
-            _ = LicenseChoice(options=(License.MIT.definition,))
+            _ = LicenseChoice(options=(License.MIT,))
 
     def test_repeated_option_is_refused(self) -> None:
         with pytest.raises(ValueError, match="repeat"):
-            _ = LicenseChoice(options=(License.MIT.definition, License.MIT.definition))
+            _ = LicenseChoice(options=(License.MIT, License.MIT))

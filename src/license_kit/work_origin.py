@@ -1,5 +1,6 @@
-import urllib.parse
 from dataclasses import dataclass
+
+from .http_url import HttpUrl
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -31,9 +32,6 @@ class WorkOrigin:
     def __post_init__(self) -> None:
         if not self.authors.strip():
             raise ValueError("authors must not be blank.")
-        for url in (self.project_url, self.paper_url):
-            if url is None:
-                continue
-            parts: urllib.parse.SplitResult = urllib.parse.urlsplit(url)
-            if parts.scheme not in {"http", "https"} or not parts.netloc:
-                raise ValueError(f"URLs must be absolute HTTP(S) URLs. got {url!r}")
+        HttpUrl.validate(self.project_url, "project_url")
+        if self.paper_url is not None:
+            HttpUrl.validate(self.paper_url, "paper_url")

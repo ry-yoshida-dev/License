@@ -1,7 +1,7 @@
 import re
 from dataclasses import dataclass
-from urllib.parse import ParseResult, urlparse
 
+from .http_url import HttpUrl
 from .terms import LicenseTerms
 
 _IDENTIFIER_PATTERN: re.Pattern[str] = re.compile(r"[A-Za-z0-9][A-Za-z0-9.\-]*")
@@ -54,9 +54,7 @@ class LicenseDefinition:
                 f"identifier must be letters, digits, '.', and '-', led by a letter or digit: {self.identifier!r}"
             )
         if self.url is not None:
-            parsed: ParseResult = urlparse(self.url)
-            if parsed.scheme not in ("http", "https") or not parsed.netloc:
-                raise ValueError(f"url must be an absolute HTTP or HTTPS URL: {self.url!r}")
+            HttpUrl.validate(self.url, "url")
 
     @property
     def alternatives(self) -> tuple[frozenset["LicenseDefinition"], ...]:

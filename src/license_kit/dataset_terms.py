@@ -98,8 +98,14 @@ class DatasetTerms(Enum):
         covers the frames, which come from online videos.
     IMAGENET_1K
         ImageNet-1K (https://image-net.org/download.php, archived 2024): the researcher "shall use the Database only for
-        non-commercial research and educational purposes"; ImageNet does not own the images. It also reaches
-        weights through backbones pre-trained on it that the weights were initialized from.
+        non-commercial research and educational purposes" and may give access to it only to research associates and
+        colleagues who first agree to the terms; ImageNet does not own the images. Commercial and other non-research
+        use and redistribution of weights trained on it are unspecified. It also reaches weights through backbones
+        pre-trained on it that the weights were initialized from.
+    IMAGENET_21K
+        ImageNet-21K, the full ImageNet of about 21,000 classes (https://image-net.org/download.php, archived 2024):
+        the same Terms of Access as ImageNet-1K, so the same terms bear on the weights. It reaches weights mostly
+        through backbones pre-trained on it, such as ViT and ConvNeXt checkpoints.
     HUMAN36M
         Human3.6M (http://vision.imar.ro/human3.6m/eula.php): free licenses "limited to academic use only"; the
         dataset may not be transferred; commercial licenses on request.
@@ -134,6 +140,7 @@ class DatasetTerms(Enum):
     AP_10K = "LicenseRef-AP-10K-Terms"
     APT_36K = "LicenseRef-APT-36K-Terms"
     IMAGENET_1K = "LicenseRef-ImageNet-Terms-of-Access"
+    IMAGENET_21K = "LicenseRef-ImageNet-21K-Terms-of-Access"
     HUMAN36M = "LicenseRef-Human3.6M-Terms"
     AMASS = "LicenseRef-AMASS-License"
     INSTAVARIETY = "LicenseRef-InstaVariety-Terms"
@@ -150,6 +157,18 @@ class DatasetTerms(Enum):
         """
         return _definition(self)
 
+    @property
+    def alternatives(self) -> tuple[frozenset[LicenseDefinition], ...]:
+        """
+        Every way the licensing can be complied with, so that a member is a `LicenseExpression` itself.
+
+        Returns
+        -------
+        tuple[frozenset[LicenseDefinition], ...]
+            The definition of this member alone.
+        """
+        return self.definition.alternatives
+
 
 _ATTRIBUTION_ON_REDISTRIBUTION: ObligationCondition = ObligationCondition(
     trigger=ObligationTrigger.REDISTRIBUTION, scope=WorkScope.ANY_FORM
@@ -165,6 +184,7 @@ def _trained_weights_definition(
     commercial_use: Permission,
     non_research_use: Permission,
     attribution: ObligationCondition | None,
+    redistribution: Permission = Permission.ALLOWED,
 ) -> LicenseDefinition:
     return LicenseDefinition(
         title=title,
@@ -176,8 +196,8 @@ def _trained_weights_definition(
             non_research_use=non_research_use,
             ai_training=Permission.ALLOWED,
             modification=Permission.ALLOWED,
-            redistribution=Permission.ALLOWED,
-            modified_redistribution=Permission.ALLOWED,
+            redistribution=redistribution,
+            modified_redistribution=redistribution,
             network_service=Permission.ALLOWED,
             attribution=attribution,
             modification_notice=None,
@@ -410,6 +430,18 @@ def _definition(dataset: DatasetTerms) -> LicenseDefinition:
                 commercial_use=Permission.UNSPECIFIED,
                 non_research_use=Permission.UNSPECIFIED,
                 attribution=None,
+                redistribution=Permission.UNSPECIFIED,
+            )
+        case DatasetTerms.IMAGENET_21K:
+            return _trained_weights_definition(
+                dataset,
+                title="ImageNet-21K terms, as they bear on weights trained on ImageNet-21K",
+                short_title="ImageNet-21K terms",
+                url="https://image-net.org/download.php",
+                commercial_use=Permission.UNSPECIFIED,
+                non_research_use=Permission.UNSPECIFIED,
+                attribution=None,
+                redistribution=Permission.UNSPECIFIED,
             )
         case DatasetTerms.HUMAN36M:
             return _trained_weights_definition(

@@ -73,7 +73,7 @@ class TestUseAssessment:
         assert assessment.permission is Permission.ALLOWED
 
     def test_copyleft_of_two_licenses_must_be_confirmed(self, private_use: IntendedUse) -> None:
-        combination: LicenseCombination = LicenseCombination(parts=(GPL, License.CC_BY_SA_4_0.definition))
+        combination: LicenseCombination = LicenseCombination(parts=(GPL, License.CC_BY_SA_4_0))
         use: IntendedUse = replace(private_use, is_modified=True, is_redistributed=True)
         assessment: UseAssessment = UseAssessment.of(combination, use)
         assert assessment.conflicts == {GPL, License.CC_BY_SA_4_0.definition}
@@ -81,7 +81,7 @@ class TestUseAssessment:
         assert assessment.permission is Permission.UNSPECIFIED
 
     def test_file_level_copyleft_does_not_conflict(self, private_use: IntendedUse) -> None:
-        combination: LicenseCombination = LicenseCombination(parts=(GPL, License.MPL_2_0.definition))
+        combination: LicenseCombination = LicenseCombination(parts=(GPL, License.MPL_2_0))
         use: IntendedUse = replace(private_use, is_modified=True, is_combined=True, is_redistributed=True)
         assert UseAssessment.of(combination, use).conflicts == frozenset()
 
@@ -89,27 +89,25 @@ class TestUseAssessment:
         use: IntendedUse = replace(private_use, is_modified=True, is_redistributed=True)
         (share_alike,) = (
             requirement
-            for requirement in UseAssessment.of(License.MPL_2_0.definition, use).requirements
+            for requirement in UseAssessment.of(License.MPL_2_0, use).requirements
             if requirement.obligation is Obligation.SHARE_ALIKE
         )
         assert share_alike.condition == License.MPL_2_0.definition.terms.share_alike
 
     def test_copyleft_over_a_combined_work_conflicts_with_added_restrictions(self, private_use: IntendedUse) -> None:
-        combination: LicenseCombination = LicenseCombination(parts=(GPL, License.CC_BY_NC_4_0.definition))
+        combination: LicenseCombination = LicenseCombination(parts=(GPL, License.CC_BY_NC_4_0))
         use: IntendedUse = replace(private_use, is_combined=True, is_redistributed=True)
         assessment: UseAssessment = UseAssessment.of(combination, use)
         assert assessment.conflicts == {GPL, License.CC_BY_NC_4_0.definition}
         assert assessment.permission is Permission.UNSPECIFIED
 
     def test_copyleft_over_a_combined_work_accepts_permissive_licenses(self, private_use: IntendedUse) -> None:
-        combination: LicenseCombination = LicenseCombination(parts=(GPL, License.MIT.definition))
+        combination: LicenseCombination = LicenseCombination(parts=(GPL, License.MIT))
         use: IntendedUse = replace(private_use, is_combined=True, is_redistributed=True)
         assert UseAssessment.of(combination, use).conflicts == frozenset()
 
     def test_adaptation_under_share_alike_conflicts_with_added_restrictions(self, private_use: IntendedUse) -> None:
-        combination: LicenseCombination = LicenseCombination(
-            parts=(License.CC_BY_SA_4_0.definition, License.CC_BY_NC_4_0.definition)
-        )
+        combination: LicenseCombination = LicenseCombination(parts=(License.CC_BY_SA_4_0, License.CC_BY_NC_4_0))
         use: IntendedUse = replace(private_use, is_modified=True, is_combined=True, is_redistributed=True)
         assert UseAssessment.of(combination, use).conflicts == {
             License.CC_BY_SA_4_0.definition,

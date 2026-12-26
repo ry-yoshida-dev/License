@@ -12,29 +12,43 @@ class UsePolicy:
     """
     How works are going to be used, stated once and checked against the licensing of each work before it is used.
 
+    ``ALLOWED`` is always accepted and ``PROHIBITED`` never is, so the permissions accepted beyond plainly allowed uses
+    are one boolean each, and a configuration file section, such as a Hydra config built with DictConfigHandler or
+    any dataclass builder, maps one-to-one onto the fields, with ``intended_use`` as a nested section of its seven
+    items.
+
     Attributes
     ----------
     intended_use : IntendedUse
-        Use of the works.
-    accepted_permissions : frozenset[Permission]
-        Permissions under which a use goes ahead. By default only plainly allowed uses do; adding ``CONDITIONAL`` or
-        ``UNSPECIFIED`` accepts uses that must be confirmed against the license text or with the rights holder,
-        including works whose licenses may not be met together.
-
-    Raises
-    ------
-    ValueError
-        If ``accepted_permissions`` lacks ``ALLOWED`` or contains ``PROHIBITED``.
+        Use of the works, every item stated.
+    is_conditional_accepted : bool
+        Whether uses permitted only under further conditions of the license text, such as prior approval, go ahead;
+        they must be confirmed against the license text.
+    is_unspecified_accepted : bool
+        Whether uses the terms leave unsettled, including works whose licenses may not be met together and works
+        whose licensing is undeclared, go ahead; they must be confirmed with the rights holders.
     """
 
     intended_use: IntendedUse
-    accepted_permissions: frozenset[Permission] = frozenset({Permission.ALLOWED})
+    is_conditional_accepted: bool = False
+    is_unspecified_accepted: bool = False
 
-    def __post_init__(self) -> None:
-        if Permission.ALLOWED not in self.accepted_permissions:
-            raise ValueError("accepted_permissions must contain Permission.ALLOWED.")
-        if Permission.PROHIBITED in self.accepted_permissions:
-            raise ValueError("accepted_permissions must not contain Permission.PROHIBITED.")
+    @property
+    def accepted_permissions(self) -> frozenset[Permission]:
+        """
+        Permissions under which a use goes ahead.
+
+        Returns
+        -------
+        frozenset[Permission]
+            ``ALLOWED``, with ``CONDITIONAL`` and ``UNSPECIFIED`` when accepted.
+        """
+        permissions: set[Permission] = {Permission.ALLOWED}
+        if self.is_conditional_accepted:
+            permissions.add(Permission.CONDITIONAL)
+        if self.is_unspecified_accepted:
+            permissions.add(Permission.UNSPECIFIED)
+        return frozenset(permissions)
 
     def check(self, expression: LicenseExpression, work_name: str) -> UseAssessment:
         """
