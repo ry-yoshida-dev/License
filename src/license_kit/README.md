@@ -10,6 +10,8 @@ Licenses that code, model weights, and datasets are distributed under, each defi
 | --- | --- |
 | [license.py](./license.py) | `License` enumerates well-known licenses by SPDX identifier and gives the definition of each. |
 | [expression.py](./expression.py) | `LicenseExpression` is the protocol of any licensing, a license, a choice, or a combination, expanded into the alternative sets of licenses that comply with it. |
+| [dataset_terms.py](./dataset_terms.py) | `DatasetTerms` enumerates the terms of well-known datasets, such as COCO, as they bear on weights trained on them. |
+| [work_origin.py](./work_origin.py) | `WorkOrigin` names who made a work and where it is published, for attribution. |
 | [definition.py](./definition.py) | `LicenseDefinition` names a license, links its text, and holds its terms. |
 | [choice.py](./choice.py) | `LicenseChoice` offers licensings to choose from (SPDX `OR`). |
 | [combination.py](./combination.py) | `LicenseCombination` applies licensings together (SPDX `AND`). |

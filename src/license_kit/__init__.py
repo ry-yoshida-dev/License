@@ -1,5 +1,6 @@
 from .choice import LicenseChoice
 from .combination import LicenseCombination
+from .dataset_terms import DatasetTerms
 from .definition import LicenseDefinition
 from .expression import LicenseExpression
 from .intended_use import IntendedUse
@@ -16,9 +17,11 @@ from .use_assessment import UseAssessment
 from .use_kind import UseKind
 from .use_policy import UsePolicy
 from .use_restriction import UseRestrictionError
+from .work_origin import WorkOrigin
 from .work_scope import WorkScope
 
 __all__: list[str] = [
+    "DatasetTerms",
     "IntendedUse",
     "License",
     "LicenseChoice",
@@ -37,6 +40,7 @@ __all__: list[str] = [
     "UseKind",
     "UsePolicy",
     "UseRestrictionError",
+    "WorkOrigin",
     "WorkScope",
     "find_broader_kinds",
 ]
