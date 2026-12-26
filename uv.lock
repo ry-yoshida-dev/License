@@ -7,7 +7,7 @@ resolution-markers = [
 ]
 
 [options]
-exclude-newer = "2026-12-19T13:16:55.633037Z"
+exclude-newer = "2026-12-19T13:16:56.602102Z"
 exclude-newer-span = "P7D"
 
 [options.exclude-newer-package]
@@ -237,7 +237,7 @@ wheels = [
 
 [[package]]
 name = "license-kit"
-version = "0.2.0"
+version = "0.3.0"
 source = { editable = "." }
 
 [package.dev-dependencies]
