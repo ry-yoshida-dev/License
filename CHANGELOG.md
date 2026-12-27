@@ -7,6 +7,8 @@ the API.
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-28
+
 ### Added
 
 - `DatasetTerms.ADE20K` and `DatasetTerms.CITYSCAPES`, the terms of the semantic and panoptic segmentation datasets.
