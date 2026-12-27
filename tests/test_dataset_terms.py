@@ -66,8 +66,8 @@ class TestDatasetTerms:
         assert assessment.permission is Permission.UNSPECIFIED
         assert {restriction.kind for restriction in assessment.restrictions} == {UseKind.COMMERCIAL_USE}
 
-    @pytest.mark.parametrize("dataset", [DatasetTerms.IMAGENET_1K, DatasetTerms.IMAGENET_21K])
-    def test_redistributing_weights_trained_on_imagenet_is_unspecified(
+    @pytest.mark.parametrize("dataset", [DatasetTerms.IMAGENET_1K, DatasetTerms.IMAGENET_21K, DatasetTerms.MSMT17])
+    def test_redistributing_weights_is_unspecified_where_the_data_must_not_be(
         self, dataset: DatasetTerms, private_use: IntendedUse
     ) -> None:
         research: IntendedUse = replace(private_use, is_research_only=True)

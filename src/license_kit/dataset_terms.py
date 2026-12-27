@@ -106,6 +106,11 @@ class DatasetTerms(Enum):
         ImageNet-21K, the full ImageNet of about 21,000 classes (https://image-net.org/download.php, archived 2024):
         the same Terms of Access as ImageNet-1K, so the same terms bear on the weights. It reaches weights mostly
         through backbones pre-trained on it, such as ViT and ConvNeXt checkpoints.
+    MSMT17
+        MSMT17 (http://www.pkuvmc.com/agreement/RELEASE_AGREEMENT-MSMT17.pdf, archived 2022-05-20): the dataset "will be
+        used for the purpose of scientific researches only", "will not be used for any commercial purpose in any form"
+        and "will not be further distributed". Commercial and other non-research use and redistribution of weights
+        trained on it are unspecified.
     HUMAN36M
         Human3.6M (http://vision.imar.ro/human3.6m/eula.php): free licenses "limited to academic use only"; the
         dataset may not be transferred; commercial licenses on request.
@@ -141,6 +146,7 @@ class DatasetTerms(Enum):
     APT_36K = "LicenseRef-APT-36K-Terms"
     IMAGENET_1K = "LicenseRef-ImageNet-Terms-of-Access"
     IMAGENET_21K = "LicenseRef-ImageNet-21K-Terms-of-Access"
+    MSMT17 = "LicenseRef-MSMT17-Terms"
     HUMAN36M = "LicenseRef-Human3.6M-Terms"
     AMASS = "LicenseRef-AMASS-License"
     INSTAVARIETY = "LicenseRef-InstaVariety-Terms"
@@ -438,6 +444,17 @@ def _definition(dataset: DatasetTerms) -> LicenseDefinition:
                 title="ImageNet-21K terms, as they bear on weights trained on ImageNet-21K",
                 short_title="ImageNet-21K terms",
                 url="https://image-net.org/download.php",
+                commercial_use=Permission.UNSPECIFIED,
+                non_research_use=Permission.UNSPECIFIED,
+                attribution=None,
+                redistribution=Permission.UNSPECIFIED,
+            )
+        case DatasetTerms.MSMT17:
+            return _trained_weights_definition(
+                dataset,
+                title="MSMT17 terms, as they bear on weights trained on MSMT17",
+                short_title="MSMT17 terms",
+                url="http://www.pkuvmc.com/agreement/RELEASE_AGREEMENT-MSMT17.pdf",
                 commercial_use=Permission.UNSPECIFIED,
                 non_research_use=Permission.UNSPECIFIED,
                 attribution=None,
