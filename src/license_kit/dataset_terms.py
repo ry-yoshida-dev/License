@@ -35,6 +35,18 @@ class DatasetTerms(Enum):
         annotations are licensed under CC BY 4.0 by the Objects365 Consortium, and the images follow the Flickr Terms
         of Use and must not be distributed. Commercial and other non-research use of weights trained on it is
         unspecified; attribution follows the annotations' CC BY 4.0 when the weights are redistributed.
+    ADE20K
+        ADE20K and its SceneParse150 benchmark (https://ade20k.csail.mit.edu/terms/): researchers "shall use the
+        Database only for non-commercial research and educational purposes" and may give access to it only to associates
+        and colleagues who first agree to the terms; MIT does not own the images. The annotations are licensed under
+        BSD 3-Clause by MIT CSAIL. Commercial and other non-research use of weights trained on it is unspecified;
+        attribution follows the annotations' BSD 3-Clause when the weights are redistributed.
+    CITYSCAPES
+        Cityscapes (https://www.cityscapes-dataset.com/license/): "for non-commercial purposes such as academic
+        research, teaching, scientific publications, or personal experimentation"; "you may not use the dataset or any
+        derivative work for commercial purposes", where derivative works are "models trained on it" among others, which
+        addresses trained models and permits distributing them. Any work using the dataset must include a reference to
+        it.
     AI_CHALLENGER
         AI Challenger keypoint 2017 (https://challenger.ai/terms, archived 2018-08-11; the site is offline): the
         organiser owns the data; contestants "仅在科学研究或课堂教学等非商业性目的范围内使用基础数据" (use it only for
@@ -125,6 +137,8 @@ class DatasetTerms(Enum):
 
     COCO = "LicenseRef-COCO-Terms-of-Use"
     OBJECTS365 = "LicenseRef-Objects365-License"
+    ADE20K = "LicenseRef-ADE20K-Terms-of-Use"
+    CITYSCAPES = "LicenseRef-Cityscapes-License"
     AI_CHALLENGER = "LicenseRef-AI-Challenger-Terms"
     CROWDPOSE = "LicenseRef-CrowdPose-Terms"
     MPII_HUMAN_POSE = "LicenseRef-MPII-Human-Pose-Terms"
@@ -178,6 +192,9 @@ class DatasetTerms(Enum):
 
 _ATTRIBUTION_ON_REDISTRIBUTION: ObligationCondition = ObligationCondition(
     trigger=ObligationTrigger.REDISTRIBUTION, scope=WorkScope.ANY_FORM
+)
+_ATTRIBUTION_ON_ANY_USE: ObligationCondition = ObligationCondition(
+    trigger=ObligationTrigger.ANY_USE, scope=WorkScope.ANY_FORM
 )
 
 
@@ -236,6 +253,26 @@ def _definition(dataset: DatasetTerms) -> LicenseDefinition:
                 commercial_use=Permission.UNSPECIFIED,
                 non_research_use=Permission.UNSPECIFIED,
                 attribution=_ATTRIBUTION_ON_REDISTRIBUTION,
+            )
+        case DatasetTerms.ADE20K:
+            return _trained_weights_definition(
+                dataset,
+                title="ADE20K Terms of Use, as they bear on weights trained on ADE20K",
+                short_title="ADE20K terms",
+                url="https://ade20k.csail.mit.edu/terms/",
+                commercial_use=Permission.UNSPECIFIED,
+                non_research_use=Permission.UNSPECIFIED,
+                attribution=_ATTRIBUTION_ON_REDISTRIBUTION,
+            )
+        case DatasetTerms.CITYSCAPES:
+            return _trained_weights_definition(
+                dataset,
+                title="Cityscapes license, as it bears on weights trained on Cityscapes",
+                short_title="Cityscapes terms",
+                url="https://www.cityscapes-dataset.com/license/",
+                commercial_use=Permission.PROHIBITED,
+                non_research_use=Permission.ALLOWED,
+                attribution=_ATTRIBUTION_ON_ANY_USE,
             )
         case DatasetTerms.AI_CHALLENGER:
             return _trained_weights_definition(

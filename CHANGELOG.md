@@ -5,6 +5,21 @@ All notable changes are recorded here. The format follows
 [Semantic Versioning](https://semver.org/); before 1.0.0, a minor version may break
 the API.
 
+## [Unreleased]
+
+### Added
+
+- `DatasetTerms.ADE20K` and `DatasetTerms.CITYSCAPES`, the terms of the semantic and panoptic segmentation datasets.
+  Cityscapes forbids the commercial use of models trained on it.
+
+### Changed
+
+- **Breaking:** classes named after an action or a value are named after what they do. The old names are gone:
+
+| Before | After |
+| ------ | ----- |
+| `license_kit.http_url.HttpUrl` | `license_kit.http_url_validator.HttpUrlValidator` |
+
 ## [0.4.0] - 2026-12-27
 
 ### Added

@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 
-from .http_url import HttpUrl
+from .http_url_validator import HttpUrlValidator
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -32,6 +32,6 @@ class WorkOrigin:
     def __post_init__(self) -> None:
         if not self.authors.strip():
             raise ValueError("authors must not be blank.")
-        HttpUrl.validate(self.project_url, "project_url")
+        HttpUrlValidator.validate(self.project_url, "project_url")
         if self.paper_url is not None:
-            HttpUrl.validate(self.paper_url, "paper_url")
+            HttpUrlValidator.validate(self.paper_url, "paper_url")

@@ -1,7 +1,7 @@
 import re
 from dataclasses import dataclass
 
-from .http_url import HttpUrl
+from .http_url_validator import HttpUrlValidator
 from .terms import LicenseTerms
 
 _IDENTIFIER_PATTERN: re.Pattern[str] = re.compile(r"[A-Za-z0-9][A-Za-z0-9.\-]*")
@@ -54,7 +54,7 @@ class LicenseDefinition:
                 f"identifier must be letters, digits, '.', and '-', led by a letter or digit: {self.identifier!r}"
             )
         if self.url is not None:
-            HttpUrl.validate(self.url, "url")
+            HttpUrlValidator.validate(self.url, "url")
 
     @property
     def alternatives(self) -> tuple[frozenset["LicenseDefinition"], ...]:

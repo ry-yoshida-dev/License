@@ -1,9 +1,9 @@
 from urllib.parse import SplitResult, urlsplit
 
 
-class HttpUrl:
+class HttpUrlValidator:
     """
-    Validation of the absolute HTTP(S) URLs that licenses and work origins link to.
+    Validates the absolute HTTP(S) URLs that licenses and work origins link to.
     """
 
     @staticmethod
