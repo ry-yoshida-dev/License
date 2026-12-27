@@ -14,7 +14,7 @@ Licenses that code, model weights, and datasets are distributed under, each defi
 | [work_origin.py](./work_origin.py) | `WorkOrigin` names who made a work and where it is published, for attribution. |
 | [definition.py](./definition.py) | `LicenseDefinition` names a license, links its text, and holds its terms. |
 | [undeclared_license.py](./undeclared_license.py) | `UNDECLARED_LICENSE` is the licensing of a work nobody declared, every use unspecified. |
-| [http_url.py](./http_url.py) | `HttpUrl` validates the HTTP(S) URLs of licenses and work origins. |
+| [http_url_validator.py](./http_url_validator.py) | `HttpUrlValidator` validates the HTTP(S) URLs of licenses and work origins. |
 | [choice.py](./choice.py) | `LicenseChoice` offers licensings to choose from (SPDX `OR`). |
 | [combination.py](./combination.py) | `LicenseCombination` applies licensings together (SPDX `AND`). |
 | [terms.py](./terms.py) | `LicenseTerms` lists the permission for each kind of use and the condition of each obligation. |

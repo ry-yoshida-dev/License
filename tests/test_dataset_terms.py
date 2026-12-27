@@ -33,7 +33,7 @@ class TestDatasetTerms:
         research: IntendedUse = replace(private_use, is_research_only=True)
         assert UseAssessment.of(DatasetTerms.OBJECTS365, research).permission is Permission.ALLOWED
 
-    @pytest.mark.parametrize("dataset", [DatasetTerms.IBUG_300W, DatasetTerms.AMASS])
+    @pytest.mark.parametrize("dataset", [DatasetTerms.IBUG_300W, DatasetTerms.AMASS, DatasetTerms.CITYSCAPES])
     def test_terms_addressing_trained_models_prohibit_commercial_use(
         self, dataset: DatasetTerms, private_use: IntendedUse
     ) -> None:
@@ -50,6 +50,8 @@ class TestDatasetTerms:
             (DatasetTerms.COCO_WHOLEBODY, True),
             (DatasetTerms.CROWDPOSE, False),
             (DatasetTerms.AMASS, False),
+            (DatasetTerms.ADE20K, True),
+            (DatasetTerms.CITYSCAPES, True),
         ],
     )
     def test_redistribution_brings_attribution_of_attributed_annotations(
