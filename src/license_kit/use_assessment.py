@@ -40,7 +40,7 @@ class UseAssessment:
     conflicts: frozenset[LicenseDefinition]
 
     @classmethod
-    def of(cls, expression: LicenseExpression, use: IntendedUse) -> Self:
+    def assess(cls, expression: LicenseExpression, use: IntendedUse) -> Self:
         """
         Assess an intended use against a licensing, choosing the alternative that constrains it least.
 

@@ -148,8 +148,8 @@ class TestNarrowerUseKind:
         assert not terms.is_permissive
 
     def test_assessment_follows_the_terms_of_each_license(self, public_commission: CommissionedUse) -> None:
-        assert UseAssessment.of(PUBLIC_WORK_LICENSE, public_commission).permission is Permission.ALLOWED
-        (restriction,) = UseAssessment.of(License.CC_BY_NC_4_0, public_commission).restrictions
+        assert UseAssessment.assess(PUBLIC_WORK_LICENSE, public_commission).permission is Permission.ALLOWED
+        (restriction,) = UseAssessment.assess(License.CC_BY_NC_4_0, public_commission).restrictions
         assert restriction == Restriction(
             license=License.CC_BY_NC_4_0.definition,
             kind=CommissionKind.PUBLIC_COMMISSION,

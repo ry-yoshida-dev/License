@@ -7,6 +7,10 @@ the API.
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** `UseAssessment.of` is `UseAssessment.assess`.
+
 ## [0.5.0] - 2026-12-28
 
 ### Added

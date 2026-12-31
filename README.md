@@ -52,7 +52,7 @@ use = IntendedUse(
     is_redistributed=False,
     is_offered_over_network=True,
 )
-assessment = UseAssessment.of(License.AGPL_3_0_ONLY, use)
+assessment = UseAssessment.assess(License.AGPL_3_0_ONLY, use)
 print(assessment.permission)  # Permission.ALLOWED
 obligations = {requirement.obligation for requirement in assessment.requirements}
 print(sorted(obligation.value for obligation in obligations))  # ['share_alike', 'source_disclosure']
@@ -81,13 +81,13 @@ dataset_license = LicenseDefinition(
 
 # A package bundling MIT code with the dataset must comply with both.
 package = LicenseCombination(parts=(License.MIT, dataset_license))
-(restriction,) = UseAssessment.of(package, use).restrictions
+(restriction,) = UseAssessment.assess(package, use).restrictions
 print(restriction.license.title)  # Terms of a municipal dataset
 print(restriction.kind, restriction.permission)  # UseKind.COMMERCIAL_USE Permission.PROHIBITED
 
 # A dual-licensed work is assessed under the option that constrains the use least.
 choice = LicenseChoice(options=(License.CC_BY_NC_4_0, License.MIT))
-print([license.title for license in UseAssessment.of(choice, use).licenses])  # ['MIT License']
+print([license.title for license in UseAssessment.assess(choice, use).licenses])  # ['MIT License']
 
 # A policy states the use once and refuses every work whose licensing does not plainly permit it.
 policy = UsePolicy(intended_use=use)

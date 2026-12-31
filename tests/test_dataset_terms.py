@@ -23,22 +23,22 @@ class TestDatasetTerms:
     def test_commercial_use_of_trained_weights_is_unspecified(self, private_use: IntendedUse) -> None:
         commercial: IntendedUse = replace(private_use, is_commercial=True)
         weights = LicenseCombination(parts=(License.APACHE_2_0, DatasetTerms.COCO))
-        assessment: UseAssessment = UseAssessment.of(weights, commercial)
+        assessment: UseAssessment = UseAssessment.assess(weights, commercial)
         assert assessment.permission is Permission.UNSPECIFIED
         assert {restriction.kind for restriction in assessment.restrictions} == {UseKind.COMMERCIAL_USE}
 
     def test_objects365_leaves_non_research_use_open(self, private_use: IntendedUse) -> None:
-        assessment: UseAssessment = UseAssessment.of(DatasetTerms.OBJECTS365, private_use)
+        assessment: UseAssessment = UseAssessment.assess(DatasetTerms.OBJECTS365, private_use)
         assert assessment.permission is Permission.UNSPECIFIED
         research: IntendedUse = replace(private_use, is_research_only=True)
-        assert UseAssessment.of(DatasetTerms.OBJECTS365, research).permission is Permission.ALLOWED
+        assert UseAssessment.assess(DatasetTerms.OBJECTS365, research).permission is Permission.ALLOWED
 
     @pytest.mark.parametrize("dataset", [DatasetTerms.IBUG_300W, DatasetTerms.AMASS, DatasetTerms.CITYSCAPES])
     def test_terms_addressing_trained_models_prohibit_commercial_use(
         self, dataset: DatasetTerms, private_use: IntendedUse
     ) -> None:
         commercial: IntendedUse = replace(private_use, is_commercial=True, is_research_only=True)
-        assessment: UseAssessment = UseAssessment.of(dataset.definition, commercial)
+        assessment: UseAssessment = UseAssessment.assess(dataset.definition, commercial)
         assert assessment.permission is Permission.PROHIBITED
         assert {restriction.kind for restriction in assessment.restrictions} == {UseKind.COMMERCIAL_USE}
 
@@ -58,13 +58,13 @@ class TestDatasetTerms:
         self, dataset: DatasetTerms, private_use: IntendedUse, *, is_attributed: bool
     ) -> None:
         redistributed: IntendedUse = replace(private_use, is_redistributed=True)
-        assessment: UseAssessment = UseAssessment.of(dataset.definition, redistributed)
+        assessment: UseAssessment = UseAssessment.assess(dataset.definition, redistributed)
         obligations: set[Obligation] = {requirement.obligation for requirement in assessment.requirements}
         assert (Obligation.ATTRIBUTION in obligations) is is_attributed
 
     def test_terms_on_the_data_alone_leave_commercial_use_unspecified(self, private_use: IntendedUse) -> None:
         commercial: IntendedUse = replace(private_use, is_commercial=True, is_research_only=True)
-        assessment: UseAssessment = UseAssessment.of(DatasetTerms.FREIHAND, commercial)
+        assessment: UseAssessment = UseAssessment.assess(DatasetTerms.FREIHAND, commercial)
         assert assessment.permission is Permission.UNSPECIFIED
         assert {restriction.kind for restriction in assessment.restrictions} == {UseKind.COMMERCIAL_USE}
 
@@ -73,9 +73,9 @@ class TestDatasetTerms:
         self, dataset: DatasetTerms, private_use: IntendedUse
     ) -> None:
         research: IntendedUse = replace(private_use, is_research_only=True)
-        assert UseAssessment.of(dataset, research).permission is Permission.ALLOWED
+        assert UseAssessment.assess(dataset, research).permission is Permission.ALLOWED
         redistributed: IntendedUse = replace(research, is_redistributed=True)
-        assessment: UseAssessment = UseAssessment.of(dataset, redistributed)
+        assessment: UseAssessment = UseAssessment.assess(dataset, redistributed)
         assert assessment.permission is Permission.UNSPECIFIED
         assert {restriction.kind for restriction in assessment.restrictions} == {UseKind.REDISTRIBUTION}
 
