@@ -71,7 +71,7 @@ class UsePolicy:
         UseRestrictionError
             If the licensing does not permit the use with an accepted permission.
         """
-        assessment: UseAssessment = UseAssessment.of(expression, self.intended_use)
+        assessment: UseAssessment = UseAssessment.assess(expression, self.intended_use)
         if assessment.permission not in self.accepted_permissions:
             raise UseRestrictionError(work_name, assessment)
         return assessment

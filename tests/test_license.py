@@ -163,7 +163,7 @@ GOLDEN_TABLES: list[dict[License, Permission] | dict[License, set[Obligation]]] 
 
 
 def _obligations(member: License, use: IntendedUse) -> set[Obligation]:
-    return {requirement.obligation for requirement in UseAssessment.of(member.definition, use).requirements}
+    return {requirement.obligation for requirement in UseAssessment.assess(member.definition, use).requirements}
 
 
 class TestLicense:
@@ -177,7 +177,7 @@ class TestLicense:
     @pytest.mark.parametrize("member", list(License))
     def test_member_is_a_licensing_itself(self, member: License, private_use: IntendedUse) -> None:
         assert member.alternatives == (frozenset({member.definition}),)
-        assert UseAssessment.of(member, private_use) == UseAssessment.of(member.definition, private_use)
+        assert UseAssessment.assess(member, private_use) == UseAssessment.assess(member.definition, private_use)
 
     def test_titles_are_unique(self) -> None:
         assert len({member.definition.title for member in License}) == len(License)
@@ -204,12 +204,12 @@ class TestLicense:
     @pytest.mark.parametrize("member", list(License))
     def test_commercial_use(self, member: License, private_use: IntendedUse) -> None:
         use: IntendedUse = replace(private_use, is_commercial=True)
-        assert UseAssessment.of(member.definition, use).permission is COMMERCIAL_USE[member]
+        assert UseAssessment.assess(member.definition, use).permission is COMMERCIAL_USE[member]
 
     @pytest.mark.parametrize("member", list(License))
     def test_shipping_a_modified_copy(self, member: License, private_use: IntendedUse) -> None:
         use: IntendedUse = replace(private_use, is_modified=True, is_redistributed=True)
-        assert UseAssessment.of(member.definition, use).permission is SHIPPING_MODIFIED_PERMISSION[member]
+        assert UseAssessment.assess(member.definition, use).permission is SHIPPING_MODIFIED_PERMISSION[member]
         assert _obligations(member, use) == SHIPPING_MODIFIED_OBLIGATIONS[member]
 
     @pytest.mark.parametrize("member", list(License))
@@ -229,7 +229,7 @@ class TestLicense:
     def test_apple_research_license_allows_research_and_training(self, private_use: IntendedUse) -> None:
         definition: LicenseDefinition = License.APPLE_MACHINE_LEARNING_RESEARCH_MODEL.definition
         use: IntendedUse = replace(private_use, is_research_only=True, is_used_for_ai_training=True)
-        assert UseAssessment.of(definition, use).permission is ALLOWED
+        assert UseAssessment.assess(definition, use).permission is ALLOWED
 
     def test_unmodified_agpl_served_over_a_network_brings_no_obligation(self, private_use: IntendedUse) -> None:
         use: IntendedUse = replace(private_use, is_offered_over_network=True)

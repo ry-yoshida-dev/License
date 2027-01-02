@@ -26,7 +26,7 @@ class TestLicenseCombination:
 
     def test_every_part_brings_its_requirements(self, private_use: IntendedUse) -> None:
         combination: LicenseCombination = LicenseCombination(parts=(MIT, License.CC_BY_4_0))
-        assessment: UseAssessment = UseAssessment.of(combination, replace(private_use, is_redistributed=True))
+        assessment: UseAssessment = UseAssessment.assess(combination, replace(private_use, is_redistributed=True))
         assert {(requirement.license, requirement.obligation) for requirement in assessment.requirements} == {
             (MIT, Obligation.ATTRIBUTION),
             (License.CC_BY_4_0.definition, Obligation.ATTRIBUTION),
@@ -34,14 +34,14 @@ class TestLicenseCombination:
 
     def test_restriction_of_one_part_restricts_the_whole(self, private_use: IntendedUse) -> None:
         combination: LicenseCombination = LicenseCombination(parts=(MIT, License.CC_BY_NC_4_0))
-        assert UseAssessment.of(combination, replace(private_use, is_commercial=True)).permission is (
+        assert UseAssessment.assess(combination, replace(private_use, is_commercial=True)).permission is (
             Permission.PROHIBITED
         )
 
     def test_a_choice_inside_is_resolved_for_the_whole_combination(self, private_use: IntendedUse) -> None:
         combination: LicenseCombination = LicenseCombination(parts=(LicenseChoice(options=(CC_BY_SA, GPL)), GPL))
         use: IntendedUse = replace(private_use, is_modified=True, is_combined=True, is_redistributed=True)
-        assessment: UseAssessment = UseAssessment.of(combination, use)
+        assessment: UseAssessment = UseAssessment.assess(combination, use)
         assert assessment.licenses == {GPL}
         assert assessment.permission is Permission.ALLOWED
 

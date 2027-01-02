@@ -2,7 +2,7 @@
 
 ## Overview
 
-Licenses that code, model weights, and datasets are distributed under, each defined item by item by the permissions it grants and the obligations it attaches. Well-known licenses are `License` members; works under conditions of their own are described by a `LicenseDefinition` directly. `UseAssessment.of` assesses an `IntendedUse` against any licensing, including SPDX `OR` and `AND` expressions, into the restrictions and requirements of the alternative that constrains it least. Terms that draw finer lines than the kinds of use here define a `NarrowerUseKind` and subclass `IntendedUse` and `LicenseTerms` to state it.
+Licenses that code, model weights, and datasets are distributed under, each defined item by item by the permissions it grants and the obligations it attaches. Well-known licenses are `License` members; works under conditions of their own are described by a `LicenseDefinition` directly. `UseAssessment.assess` assesses an `IntendedUse` against any licensing, including SPDX `OR` and `AND` expressions, into the restrictions and requirements of the alternative that constrains it least. Terms that draw finer lines than the kinds of use here define a `NarrowerUseKind` and subclass `IntendedUse` and `LicenseTerms` to state it.
 
 ## Components
 
